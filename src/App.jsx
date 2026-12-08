@@ -1,4 +1,4 @@
-
+import "./App.css";
 import { useState, useEffect } from "react";
 import List from "./components/MusicList.jsx";
 import Chercher from "./components/SearchBar.jsx";
@@ -13,7 +13,7 @@ function App() {
   const [song, setsong] = useState([]);
   const [allSongs, setAllSongs] = useState([]);
   const [loading, setloading] = useState(false);
-  const [nmb,setnmb]=useState(true)
+  const [nmb,setnmb]=useState(true);
   const [current,setcurrent]=useState(null);
 
   async function load(url) {
@@ -58,7 +58,6 @@ function App() {
         nmb ?
         <List musics={song} setcurrent={setcurrent} current={current}/>
  : "music introuvable !!"      )}
- <List musics={song} setcurrent={setcurrent} />
 
 
     </div>
