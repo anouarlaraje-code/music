@@ -22,9 +22,9 @@ function App() {
     try {
       const res = await fetch(url);
       const json = await res.json();
-
-      setAllSongs(json.data );
-      setsong(json.data);
+      const music=json.data || [];
+      setAllSongs(music );
+      setsong(music);
     } catch (error) {
       console.log(error);
     } finally {
@@ -35,7 +35,8 @@ function App() {
   useEffect(() => {
     load(`${b}/tracks/trending?${q}`);
   }, []);
-
+console.log("ALL SONGS:", allSongs.map(s => s.id));
+console.log("CURRENT SONGS:", song.map(s => s.id));
   return (
     <div>
       <h1>My Music Player</h1>

@@ -1,19 +1,23 @@
 
 import { useState } from "react";
 
+let id = 0;
+
 export default function Chercher(props) {
   const [loading, setLoading] = useState(false);
 
   async function rechercher(x) {
     props.setchercher(x);
 
-    
-if (!x.trim()) {
-  props.setsong(props.allSongs);
-  props.setnmb(false);
-  return;
-}
-    
+    id++;
+    const currentId = id;
+
+    if (!x.trim()) {
+      props.setsong(props.allSongs);
+      props.setnmb(true);
+      setLoading(false);
+      return;
+    }
 
     const b = "https://api.audius.co/v1";
     const APP = "Music React darija";
@@ -27,11 +31,11 @@ if (!x.trim()) {
         `${b}/tracks/search?query=${encodeURIComponent(x)}&${q}`
       );
 
-      if (!res.ok) {
-        throw new Error("Erreur API");
-      }
+      if (!res.ok) throw new Error("Erreur API");
 
       const rr = await res.json();
+
+      if (currentId !== id) return;
 
       const musicChercher = rr.data || [];
 
@@ -39,12 +43,16 @@ if (!x.trim()) {
       props.setnmb(musicChercher.length > 0);
 
     } catch (error) {
+      if (currentId !== id) return;
+
       console.log(error);
       props.setsong([]);
       props.setnmb(false);
 
     } finally {
-      setLoading(false);
+      if (currentId === id) {
+        setLoading(false);
+      }
     }
   }
 
